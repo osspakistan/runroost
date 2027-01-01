@@ -21,6 +21,7 @@ install -Dm755 target/release/runroost "$pkg/usr/bin/runroost"
 install -Dm755 target/release/runroost-gtk "$pkg/usr/bin/runroost-gtk"
 install -Dm644 "data/$id.desktop" "$pkg/usr/share/applications/$id.desktop"
 install -Dm644 "data/$id.svg" "$pkg/usr/share/icons/hicolor/scalable/apps/$id.svg"
+install -Dm644 LICENSE "$pkg/usr/share/doc/runroost/copyright"
 desktop-file-validate "$pkg/usr/share/applications/$id.desktop"
 mkdir -p "$pkg/DEBIAN" dist
 cat > "$pkg/DEBIAN/control" <<CONTROL

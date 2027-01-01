@@ -16,6 +16,8 @@ cargo build --locked --manifest-path "$root/Cargo.toml" --release -p runroost-gt
 dir=$(mktemp -d)
 trap 'rm -rf -- "$dir"' EXIT
 install -Dm755 "$root/target/release/runroost-gtk" "$dir/AppDir/usr/bin/runroost-gtk"
+install -Dm644 "$root/LICENSE" "$dir/AppDir/usr/share/doc/runroost/LICENSE"
+install -Dm644 "$root/packaging/AppImage-runtime-LICENSE" "$dir/AppDir/usr/share/doc/runroost/AppImage-runtime-LICENSE"
 ln -s usr/bin/runroost-gtk "$dir/AppDir/AppRun"
 cp "$root/data/$id.desktop" "$root/data/$id.svg" "$dir/AppDir/"
 echo "X-AppImage-Version=$version" >>"$dir/AppDir/$id.desktop"

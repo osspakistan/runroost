@@ -2,6 +2,7 @@
 name = "runroost-gtk"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
 
 [dependencies]
 relm4 = { version = "0.11.0", features = ["libadwaita", "macros"] }

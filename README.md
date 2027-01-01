@@ -83,9 +83,14 @@ because FUSE mounts require extra privileges in Docker.
 
 Target systems: Ubuntu 24.04 and 26.04, with 22.04 as the proposed floor. The
 window may only use widgets that exist in libadwaita 1.1.
-[Hylki](https://github.com/hyprlab/hylki) is the reference for the GTK and Rust
-approach. It is AGPL, so nothing is copied from it while Runroost's license is
-undecided.
+[Hylki](https://github.com/hyprlab/hylki) is a reference for the GTK and Rust
+approach. Runroost uses its own implementation.
 
-The app id `io.github.osspakistan.Runroost` is a placeholder; settle it before
-the first release.
+The desktop application ID is `io.github.osspakistan.Runroost`.
+
+## License
+
+Runroost is licensed under the [MIT License](LICENSE). The AppImage embeds the
+[upstream AppImage runtime](https://github.com/AppImage/type2-runtime).
+Its [license and third-party notices](packaging/AppImage-runtime-LICENSE) are
+included in the AppImage.

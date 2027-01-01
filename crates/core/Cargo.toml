@@ -2,6 +2,7 @@
 name = "runroost-core"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
 
 [dependencies]
 backhand = { version = "0.25.5", default-features = false, features = ["gzip", "xz", "zstd"] }
