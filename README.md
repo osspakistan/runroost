@@ -1,22 +1,36 @@
 # Runroost
 
-**Put your AppImages in the Linux app menu.**
+**Install AppImages and find them in your app menu.**
 
-Downloaded an AppImage? Drop it into Runroost, check the app’s details, and install it for your account. Open it from your app menu the next time you need it.
+Runroost is a desktop installer for Linux users who download their apps as AppImages. Drop a file onto the window to preview it, then install it for your account.
 
-[Download Runroost for Linux](https://github.com/osspakistan/runroost/releases/latest)
+[Download Runroost](https://github.com/osspakistan/runroost/releases/latest)
 
-<img src="docs/runroost-install.png" width="520" alt="Runroost's Install tab, with an AppImage drop area, a Browse button, and an option to install Runroost itself.">
+| Light mode | Dark mode |
+| --- | --- |
+| <img src="docs/screenshots/preview-light.png" width="340" alt="Runroost previews an AppImage in light mode"> | <img src="docs/screenshots/preview-dark.png" width="340" alt="The same AppImage preview in dark mode"> |
 
-## Why Runroost exists
+## Why we built Runroost
 
-An AppImage is a single file you can run on Linux. If it lives in Downloads, opening it again can mean finding the file and remembering which copy you used. Getting it into the app menu takes a few more steps.
+You can run an AppImage right from Downloads. A week later, opening that app again might mean digging through old downloads or working out which file is the newest. Runroost gives the AppImage a home in `~/Applications` and adds a launcher to your app menu.
 
-Runroost is for Linux desktop users who download apps as AppImages and want to use them like the rest of their apps. It keeps the installed copy in `~/Applications`, makes it executable, and adds a menu entry with its icon when available. The **Apps** tab also finds existing AppImages in common locations, including `~/.local/bin` and entries in your app menu.
+## Install and manage AppImages
+
+- **Preview the file.** Drop it into Runroost or select **Browse**. Check the name, icon, and version when available. Runroost reads the file without launching it.
+- **Install it for your account.** Select **Install**. Runroost copies the file, makes the copy executable, and adds it to your app menu.
+- **Find and remove installed apps.** The **Apps** tab includes AppImages found in common locations and menu entries. When removing an app set up outside Runroost, you can review the files before they move to Trash. Its settings and data stay in place.
+
+| Apps in light mode | Apps in dark mode |
+| --- | --- |
+| <img src="docs/screenshots/apps-light.png" width="340" alt="The Apps tab in light mode, listing apps by how they were installed"> | <img src="docs/screenshots/apps-dark.png" width="340" alt="The same Apps tab in dark mode"> |
+
+See the [desktop testing gallery](docs/screenshots/README.md) for drag and drop, the file picker, duplicate detection, removal, and Runroost’s self-install flow.
+
+System-wide AppImages appear in **Apps** for reference. This release manages installations for your account.
 
 ## Install Runroost
 
-The x86-64 downloads passed package and startup checks on Ubuntu 22.04, 24.04, and 26.04.
+The x86-64 release passed install, removal, and startup checks on Ubuntu 22.04, 24.04, and 26.04.
 
 ### Ubuntu
 
@@ -29,16 +43,6 @@ sudo apt install ./runroost_0.1.0_amd64.deb
 ### AppImage
 
 Download the `.AppImage` from the [latest release](https://github.com/osspakistan/runroost/releases/latest), make it executable, and open it. Choose **Install Runroost** to add it to your app menu. This build uses your system’s GTK 4 and libadwaita.
-
-## Install or remove an AppImage
-
-1. Drop the file into Runroost or select it with **Browse**.
-2. Review the preview. Runroost reads the file without launching it and shows the name, icon, and version when available.
-3. Select **Install**, then launch the app from your desktop’s app menu.
-
-Open **Apps** to see what’s installed. Runroost can remove its own installs. For AppImages set up another way, it shows which files will go to the Trash and keeps the app’s settings and data.
-
-Runroost currently installs and removes apps for your account. System-wide AppImages appear in the list for reference.
 
 ## Build from source
 
