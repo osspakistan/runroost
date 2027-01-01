@@ -1,0 +1,12 @@
+[package]
+name = "runroost-core"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+backhand = { version = "0.25.5", default-features = false, features = ["gzip", "xz", "zstd"] }
+thiserror = "2.0.28"
+trash = "5.4.2"
+
+[dev-dependencies]
+tempfile = "3.27.0"

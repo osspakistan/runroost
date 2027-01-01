@@ -1,0 +1,12 @@
+[package]
+name = "runroost-cli"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "runroost"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+runroost-core = { version = "0.1.0", path = "../core" }

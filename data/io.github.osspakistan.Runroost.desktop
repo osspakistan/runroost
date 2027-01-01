@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Runroost
+Comment=Install AppImages
+Exec=runroost-gtk %f
+Icon=io.github.osspakistan.Runroost
+Categories=System;PackageManager;GTK;
+MimeType=application/vnd.appimage;application/x-iso9660-appimage;
+StartupNotify=true
+StartupWMClass=io.github.osspakistan.Runroost
