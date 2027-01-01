@@ -1,96 +1,58 @@
 # Runroost
 
-Install AppImages.
+**Put your AppImages in the Linux app menu.**
 
-Building the window needs `libadwaita-1-dev` and `libgtk-4-dev`.
+Downloaded an AppImage? Drop it into Runroost, check the app’s details, and install it for your account. Open it from your app menu the next time you need it.
 
-```sh
-cargo run -p runroost-gtk
-cargo run -p runroost-cli -- inspect Some.AppImage
-cargo run -p runroost-cli -- install Some.AppImage
-cargo run -p runroost-cli -- list
-cargo run -p runroost-cli -- uninstall <id or path>
-```
+[Download Runroost for Linux](https://github.com/osspakistan/runroost/releases/latest)
 
-The Apps tab also lists AppImages installed some other way, found through menu
-entries, `~/Applications` and `~/.local/bin`. Removing one moves it and its
-menu entries to the Trash; its settings and data are kept. System-wide ones are
-listed but cannot be removed yet.
+<img src="docs/runroost-install.png" width="520" alt="Runroost's Install tab, with an AppImage drop area, a Browse button, and an option to install Runroost itself.">
 
-Runroost reads an AppImage but never runs it. "Just me" installs go to
-`~/Applications`, with a menu entry in `~/.local/share/applications`.
+## Why Runroost exists
 
-## Runroost's own AppImage
+An AppImage is a single file you can run on Linux. If it lives in Downloads, opening it again can mean finding the file and remembering which copy you used. Getting it into the app menu takes a few more steps.
 
-```sh
-RUNTIME=/path/to/runtime-x86_64 packaging/appimage.sh
-```
+Runroost is for Linux desktop users who download apps as AppImages and want to use them like the rest of their apps. It keeps the installed copy in `~/Applications`, makes it executable, and adds a menu entry with its icon when available. The **Apps** tab also finds existing AppImages in common locations, including `~/.local/bin` and entries in your app menu.
 
-Opened from the AppImage, Runroost offers **Install Runroost**, which adds it to
-the app menu. The AppImage uses the system's GTK 4 and libadwaita.
-Use the Debian package on Ubuntu for dependency installation:
+## Install Runroost
+
+The x86-64 downloads passed package and startup checks on Ubuntu 22.04, 24.04, and 26.04.
+
+### Ubuntu
+
+Download the `.deb` from the [latest release](https://github.com/osspakistan/runroost/releases/latest) and open it with your package installer. You can also install it from the download directory with APT.
 
 ```sh
 sudo apt install ./runroost_0.1.0_amd64.deb
 ```
 
-## Releases
+### AppImage
 
-GitHub Actions builds the amd64 Debian package and x86-64 AppImage on Ubuntu
-22.04, then checks both packages in disposable Ubuntu 22.04, 24.04, and 26.04
-containers. Branch pushes, pull requests, and manual runs produce the
-`runroost-linux-amd64` artifact, including SHA-256 checksums.
+Download the `.AppImage` from the [latest release](https://github.com/osspakistan/runroost/releases/latest), make it executable, and open it. Choose **Install Runroost** to add it to your app menu. This build uses your system’s GTK 4 and libadwaita.
 
-To prepare a public release, update the Cargo package versions and lockfile,
-commit the changes, and push a version tag matching the GUI package version
-(for example, `v0.1.0`). After all smoke tests pass, GitHub Actions creates a
-draft release with generated notes and attaches the packages and checksums.
-Review the draft and publish it in GitHub when ready.
+## Install or remove an AppImage
 
-To reproduce the build locally on Ubuntu 22.04, use Rust 1.98.0 and install
-`build-essential pkg-config libadwaita-1-dev squashfs-tools desktop-file-utils curl ca-certificates`.
-Run `packaging/release.sh` to write the downloads into `dist/`. The build
-verifies the upstream AppImage runtime against a fixed SHA-256 digest. When
-updating that runtime, review the upstream asset and update the digest in
-the release script.
+1. Drop the file into Runroost or select it with **Browse**.
+2. Review the preview. Runroost reads the file without launching it and shows the name, icon, and version when available.
+3. Select **Install**, then launch the app from your desktop’s app menu.
+
+Open **Apps** to see what’s installed. Runroost can remove its own installs. For AppImages set up another way, it shows which files will go to the Trash and keeps the app’s settings and data.
+
+Runroost currently installs and removes apps for your account. System-wide AppImages appear in the list for reference.
+
+## Build from source
+
+Install the GTK 4 and libadwaita development packages. On Ubuntu, these are `libgtk-4-dev` and `libadwaita-1-dev`.
 
 ```sh
-docker run --rm -v "$PWD/dist:/dist:ro" \
-  -v "$PWD/packaging/test-release.sh:/test-release.sh:ro" \
-  ubuntu:22.04 /bin/sh /test-release.sh
+cargo run -p runroost-gtk
+cargo test --locked --workspace
 ```
 
-Use the same command with the 24.04 and 26.04 images for the other targets.
-The smoke test installs and removes the Debian package and starts both
-packaged GUI binaries under Xvfb. It exercises the AppImage through extraction
-because FUSE mounts require extra privileges in Docker.
+If you prefer the terminal, use `cargo run -p runroost-cli -- --help` for the inspect, install, list, and uninstall commands. The Debian package installs the CLI as `runroost`.
 
-## Layout
-
-- `crates/core`: inspect, install, uninstall, detect existing apps
-- `crates/cli`: the `runroost` command
-- `crates/gui`: the `runroost-gtk` window
-- `data`: the desktop entry for Runroost itself
-
-## Status
-
-1. [x] CLI: single-user install and uninstall
-2. [x] GTK4/libadwaita window with drag and drop and Browse (tested on X11,
-   and install and launch on GNOME Wayland; picking a file in GNOME's chooser and
-   dropping one on Wayland still need a test)
-3. [ ] All-users installs through a polkit helper
-4. [ ] Launch diagnostics and compatibility testing
-
-Target systems: Ubuntu 24.04 and 26.04, with 22.04 as the proposed floor. The
-window may only use widgets that exist in libadwaita 1.1.
-[Hylki](https://github.com/hyprlab/hylki) is a reference for the GTK and Rust
-approach. Runroost uses its own implementation.
-
-The desktop application ID is `io.github.osspakistan.Runroost`.
+See [Building and releasing Runroost](packaging/README.md) for packaging, Docker smoke tests, and the release workflow.
 
 ## License
 
-Runroost is licensed under the [MIT License](LICENSE). The AppImage embeds the
-[upstream AppImage runtime](https://github.com/AppImage/type2-runtime).
-Its [license and third-party notices](packaging/AppImage-runtime-LICENSE) are
-included in the AppImage.
+Runroost is available under the [MIT License](LICENSE). The AppImage includes the [upstream runtime’s license and third-party notices](packaging/AppImage-runtime-LICENSE).
