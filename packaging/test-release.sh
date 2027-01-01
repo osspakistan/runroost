@@ -16,9 +16,10 @@ runroost install "/dist/$image"
 runroost list | grep -i runroost
 runroost uninstall runroost
 test ! -e "$HOME/Applications/runroost.AppImage"
+install -m755 "/dist/$image" "$HOME/$image"
 export APPIMAGE_EXTRACT_AND_RUN=1
 # A GTK window must become visible before the smoke test can pass.
-for executable in /usr/bin/runroost-gtk "/dist/$image"; do
+for executable in /usr/bin/runroost-gtk "$HOME/$image"; do
     timeout 30s xvfb-run -a dbus-run-session -- sh -eu -c '
         "$1" &
         pid=$!
