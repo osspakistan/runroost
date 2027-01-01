@@ -2,7 +2,8 @@
 
 GitHub Actions builds the amd64 Debian package and x86-64 AppImage on Ubuntu
 22.04, then checks both packages in disposable Ubuntu 22.04, 24.04, and 26.04
-containers. Branch pushes, pull requests, and manual runs produce the
+containers. Changes that only touch Markdown files or `docs/` do not start a build. Other
+branch pushes, pull requests, and manual runs produce the
 `runroost-linux-amd64` artifact, including SHA-256 checksums.
 
 To prepare a public release, update the Cargo package versions and lockfile,

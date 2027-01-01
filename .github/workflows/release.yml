@@ -1,10 +1,14 @@
 name: Build Runroost packages
 
+# Documentation changes do not build. GitHub does not apply path filters to tag
+# pushes, so a version tag always builds and releases.
 on:
   push:
     branches: ['**']
     tags: ['v*']
+    paths-ignore: ['**.md', 'docs/**']
   pull_request:
+    paths-ignore: ['**.md', 'docs/**']
   workflow_dispatch:
 
 permissions:
